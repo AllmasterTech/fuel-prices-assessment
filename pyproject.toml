@@ -1,0 +1,63 @@
+[project]
+name = "fuel-route-planner"
+version = "1.0.0"
+description = "Django API that plans USA driving routes with cost-effective fuel stops."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django==6.1.4",
+    "djangorestframework>=3.18.3",
+    "drf-spectacular>=0.30.0",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "shapely>=2.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs>=6.1.2",
+    "djangorestframework-stubs>=3.18.2",
+    "hypothesis>=6.170.27",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-django>=4.14.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.6",
+    "types-shapely>=2.2.0.20261122",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "DTZ", "PIE", "PT", "RET", "SIM", "TID", "PTH", "ERA", "PL", "RUF", "S", "DJ", "ANN"]
+ignore = ["PLR2004", "ANN401", "RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "PLR0913"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+exclude = ["migrations/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["common", "locations", "planner", "stations"]
+omit = ["*/migrations/*"]

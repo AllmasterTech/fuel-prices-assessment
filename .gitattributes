@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.zip binary
+*.jpg binary
+uv.lock linguist-generated=true
+data/*.csv -text -diff
